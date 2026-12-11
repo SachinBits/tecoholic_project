@@ -143,7 +143,8 @@ class Incident(TimestampMixin, Base):
     workers_affected: Mapped[int] = mapped_column(Integer, default=0)
     rule_id: Mapped[str] = mapped_column(String(64), default="")
     rule_title: Mapped[str] = mapped_column(String(300), default="")
-    source: Mapped[str] = mapped_column(String(16), default="agent")  # agent | rule_check
+    # agent | rule_check | officer (an issue the AI missed, added by an officer)
+    source: Mapped[str] = mapped_column(String(16), default="agent")
     status: Mapped[str] = mapped_column(String(20), default="pending")
     decided_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id"))
     decided_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
@@ -247,3 +248,15 @@ class Job(Base):
     visible_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, index=True)
     dequeue_count: Mapped[int] = mapped_column(Integer, default=0)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class EvalRun(Base):
+    """Benchmark of the vision model against hand-labelled photos (eval/run_eval.py).
+    Product-wide, not tenant data: it describes SiteGuard's own measured accuracy."""
+    __tablename__ = "eval_runs"
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=new_id)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, index=True)
+    model: Mapped[str] = mapped_column(String(100))
+    dataset: Mapped[str] = mapped_column(String(300), default="")
+    n_images: Mapped[int] = mapped_column(Integer)
+    metrics: Mapped[dict[str, Any]] = mapped_column(JSON)

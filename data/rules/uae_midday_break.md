@@ -25,3 +25,9 @@ equipment and first aid on site. The officer must confirm whether a flagged acti
 Breaching the midday break carries a fine per worker affected, up to a higher maximum when
 several workers are involved, and can lead to the company's file being downgraded. Check the
 current resolution for exact amounts.
+
+## UAE-MIDDAY-BREAK-05 — What a midday-break flag means
+A midday-break flag shows that outdoor work appears to be happening inside the ban window. It is a
+scheduling and compliance finding. It does not show that any worker is suffering heat stress;
+heat illness depends on the individual, hydration, acclimatisation, shade, humidity and workload,
+and must be judged on site (see UAE-HEAT-02).

@@ -283,10 +283,11 @@ function PhotoPanel({ photo, incidents, onChange }: { photo: Photo; incidents: I
             <p className="text-sm text-slate-700">{f.scene_description}</p>
             {photo.heat && (
               <div className={clsx('flex gap-2 rounded-lg p-3 text-sm', photo.heat.violation ? 'bg-red-50 text-red-800' : 'bg-slate-50 text-slate-600')}>
-                <Sun className="h-4 w-4 flex-none" /> {photo.heat.explanation}
+                <Sun className="h-4 w-4 flex-none" />
+                <div>{photo.heat.explanation}{photo.heat.violation && <div className="mt-1 text-xs opacity-80">Schedule-compliance check only: it does not measure or prove heat stress in any worker.</div>}</div>
               </div>
             )}
-            {photo.agent_reply && <div className="rounded-lg border-l-4 border-brand-500 bg-brand-50/60 p-3 text-sm text-slate-700">{photo.agent_reply}</div>}
+            {photo.agent_reply && <div className="rounded-lg bg-brand-50/70 p-3 text-sm text-slate-700 ring-1 ring-brand-100"><Rich text={photo.agent_reply} /></div>}
           </>
         )}
 
@@ -297,6 +298,7 @@ function PhotoPanel({ photo, incidents, onChange }: { photo: Photo; incidents: I
           </div>
         )}
         {photo.status === 'done' && incidents.length === 0 && <div className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800">No incidents found in this photo.</div>}
+        {photo.status === 'done' && can('officer') && <MissedIssue photoId={photo.id} onChange={onChange} />}
 
         {photo.citations.length > 0 && (
           <details className="rounded-lg border border-slate-200 p-3 text-sm">
@@ -349,6 +351,7 @@ export function IncidentReview({ inc, onChange }: { inc: Incident; onChange: () 
         <SeverityBadge s={inc.severity} />
         <StatusBadge s={inc.status} />
         {inc.source === 'rule_check' && <Tag>added by rule check</Tag>}
+        {inc.source === 'officer' && <Tag className="bg-violet-50 text-violet-700 ring-violet-200">missed by AI · added by officer</Tag>}
         <span className="ml-auto font-mono text-xs text-slate-500" title={inc.rule_title}>{inc.rule_id}</span>
       </div>
       <p className="mt-1 text-sm text-slate-600">{inc.description}</p>
@@ -362,4 +365,33 @@ export function IncidentReview({ inc, onChange }: { inc: Incident; onChange: () 
       )}
     </div>
   )
+}
+
+function MissedIssue({ photoId, onChange }: { photoId: string; onChange: () => void }) {
+  const toast = useToast()
+  const [open, setOpen] = useState(false)
+  const [f, setF] = useState({ category: 'no_helmet', severity: 'medium' as Severity, description: '' })
+  const m = useMutation({
+    mutationFn: () => post(`/photos/${photoId}/incidents`, f),
+    onSuccess: () => { setOpen(false); setF({ category: 'no_helmet', severity: 'medium', description: '' }); onChange(); toast('ok', 'Issue added. It counts as a miss in the AI accuracy figures.') },
+    onError: (e) => toast('error', (e as Error).message),
+  })
+  if (!open) return <button className="text-sm font-medium text-brand-700 hover:underline" onClick={() => setOpen(true)}>+ Add an issue the AI missed</button>
+  return (
+    <form className="space-y-2 rounded-lg border border-dashed border-slate-300 p-3" onSubmit={(e: FormEvent) => { e.preventDefault(); m.mutate() }}>
+      <div className="text-sm font-medium text-ink">Add an issue the AI missed</div>
+      <div className="grid grid-cols-2 gap-2">
+        <Select value={f.category} onChange={(e) => setF({ ...f, category: e.target.value })}>{Object.entries(CATEGORY_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</Select>
+        <Select value={f.severity} onChange={(e) => setF({ ...f, severity: e.target.value as Severity })}><option value="high">high</option><option value="medium">medium</option><option value="low">low</option></Select>
+      </div>
+      <Input required minLength={3} placeholder="What is wrong and where in the photo" value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} />
+      <div className="flex gap-2"><Button size="sm" loading={m.isPending}>Add issue</Button><Button size="sm" type="button" variant="ghost" onClick={() => setOpen(false)}>Cancel</Button></div>
+    </form>
+  )
+}
+
+// Agent replies may contain **bold**: render it as bold, never as raw asterisks.
+function Rich({ text }: { text: string }) {
+  return <>{text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
+    part.startsWith('**') && part.endsWith('**') ? <b key={i} className="font-semibold text-ink">{part.slice(2, -2)}</b> : <span key={i}>{part.replace(/\*\*/g, '')}</span>)}</>
 }

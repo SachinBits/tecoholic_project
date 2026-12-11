@@ -1,7 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query'
 import clsx from 'clsx'
 import {
-  BookOpen, Building2, ClipboardCheck, FileText, HardHat, LayoutDashboard, LogOut, Menu,
+  BookOpen, Building2, ClipboardCheck, Gauge, FileText, HardHat, LayoutDashboard, LogOut, Menu,
   Settings, ShieldAlert, Users, Wrench,
 } from 'lucide-react'
 import { useState } from 'react'
@@ -19,6 +19,7 @@ const NAV: NavItem[] = [
   { to: '/app/reports', label: 'Reports', icon: FileText },
   { to: '/app/sites', label: 'Sites', icon: Building2 },
   { to: '/app/rules', label: 'Rules & policies', icon: BookOpen },
+  { to: '/app/accuracy', label: 'AI accuracy', icon: Gauge },
 ]
 const ADMIN_NAV: NavItem[] = [
   { to: '/app/team', label: 'Team', icon: Users },

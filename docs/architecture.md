@@ -43,7 +43,7 @@ flowchart TB
    - `check_heat_rule` → deterministic code, using the recorded capture time (never the model's copy)
    - `file_search` (inside Foundry) → built-in rules; `search_company_policies` → that company's store
    - `log_incident` → `incidents` row, status `pending`, cited rule
-3. **Safety net**: a midday-break breach or a missing helmet or vest that the agent did not log is added
+3. **Safety net**: possible midday-break non-compliance or a missing helmet or vest that the agent did not log is added
    with `source = rule_check`.
 4. Retries: 3 attempts with back-off (queue visibility timeout). After that the photo is marked
    `failed` and the officer can retry it.

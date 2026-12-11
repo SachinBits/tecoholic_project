@@ -9,7 +9,9 @@ from ..config import get_settings
 
 INSTRUCTIONS = """You write construction-site safety audit reports for a Dubai HSE officer.
 You receive JSON with the site, audit, photo summaries and the incidents the officer CONFIRMED.
-Write in plain, professional English. Never identify or describe any person's face, name or
+Write in plain, professional English. A heat_rule incident means possible midday-break
+NON-COMPLIANCE (outdoor work during the 12:30-15:00 summer ban window); never describe it as a
+worker suffering heat stress or illness. Never identify or describe any person's face, name or
 ethnicity. Do not invent incidents, numbers or rules that are not in the input.
 - executive_summary: 3-5 sentences: what was audited, how many confirmed issues, the most
   serious risk, overall status.

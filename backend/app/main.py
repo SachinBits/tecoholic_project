@@ -15,7 +15,7 @@ from . import foundry
 from .auth import CSRF_HEADER
 from .config import ROOT, get_settings, require_configured
 from .db import engine
-from .routers import audits, auth, dashboard, incidents, org, reports, rules, sites
+from .routers import accuracy, audits, auth, dashboard, incidents, org, reports, rules, sites
 from .services.storage import blobs, queue
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
@@ -64,7 +64,7 @@ async def security(request: Request, call_next):
     return resp
 
 
-for r in (auth, org, sites, audits, incidents, reports, rules, dashboard):
+for r in (auth, org, sites, audits, incidents, reports, rules, dashboard, accuracy):
     app.include_router(r.router)
 
 

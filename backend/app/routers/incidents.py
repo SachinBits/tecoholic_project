@@ -68,6 +68,46 @@ def get_incident(incident_id: str, ctx: Ctx = Depends(current), db: Session = De
             "audit_reference": db.get(Audit, i.audit_id).reference}
 
 
+class ManualIncidentIn(BaseModel):
+    category: str
+    severity: str = "medium"
+    description: str = Field(min_length=3, max_length=2000)
+    workers_affected: int = 0
+
+
+@router.post("/photos/{photo_id}/incidents")
+def add_missed_incident(photo_id: str, body: ManualIncidentIn, ctx: Ctx = Depends(require("officer")),
+                        db: Session = Depends(get_db)):
+    """An issue the AI missed. Logged as confirmed, source=officer (counts as a false
+    negative in the accuracy metrics)."""
+    from ..rules import DEFAULT_RULE
+    from ..services.common import next_reference
+
+    p = owned(db, Photo, photo_id, ctx)
+    if p.status != "done":
+        raise HTTPException(409, "Wait until the photo has been analysed")
+    if body.category not in CATEGORIES or body.severity not in SEVERITIES:
+        raise HTTPException(422, "Unknown category or severity")
+    a = db.get(Audit, p.audit_id)
+    if a.status == "reported":
+        raise HTTPException(409, "This audit is already reported")
+    rule_id = DEFAULT_RULE.get(body.category, "")
+    rule = load_rules().get(rule_id)
+    i = Incident(org_id=ctx.org_id, reference=next_reference(db, ctx.org_id, "incident"),
+                 audit_id=a.id, photo_id=p.id, site_id=a.site_id, category=body.category,
+                 severity=body.severity, description=body.description.strip(),
+                 workers_affected=max(0, body.workers_affected), rule_id=rule_id,
+                 rule_title=rule.title if rule else "", source="officer", status="confirmed",
+                 decided_by=ctx.user.id, decided_at=utcnow())
+    db.add(i)
+    db.flush()
+    db.add(IncidentEvent(org_id=ctx.org_id, incident_id=i.id, user_id=ctx.user.id,
+                         kind="created", note="Added by an officer (missed by the AI)"))
+    log_activity(db, ctx.org_id, ctx.user.id, "incident.added_by_officer", i.reference)
+    db.commit()
+    return incident_json(i)
+
+
 class DecisionIn(BaseModel):
     decision: str  # confirm | reject
     note: str = Field("", max_length=2000)
@@ -79,6 +119,8 @@ class DecisionIn(BaseModel):
 def decide(incident_id: str, body: DecisionIn, ctx: Ctx = Depends(require("officer")),
            db: Session = Depends(get_db)):
     i = owned(db, Incident, incident_id, ctx)
+    if i.source == "officer":
+        raise HTTPException(409, "Officer-added incidents are already confirmed")
     if i.status not in ("pending", "confirmed", "rejected"):
         raise HTTPException(409, "This incident already has corrective actions")
     if body.decision not in ("confirm", "reject"):

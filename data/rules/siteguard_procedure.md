@@ -10,5 +10,5 @@ individual workers, and no worker is identified. Faces are blurred before photos
 
 ## SG-PROC-03 — Severity
 High: risk of serious injury now (no helmet near overhead work, work at height without
-protection, midday-break breach). Medium: PPE missing in a lower-risk area. Low: housekeeping
+protection, possible midday-break non-compliance). Medium: PPE missing in a lower-risk area. Low: housekeeping
 or minor issues. High-severity incidents need same-day corrective action.

@@ -1,0 +1,66 @@
+{
+  "helmet": {
+    "tp": 8,
+    "fp": 5,
+    "fn": 7,
+    "precision": 0.615,
+    "recall": 0.533,
+    "f1": 0.571,
+    "tn": 28,
+    "count_mae": 0.38
+  },
+  "vest": {
+    "tp": 18,
+    "fp": 3,
+    "fn": 6,
+    "precision": 0.857,
+    "recall": 0.75,
+    "f1": 0.8,
+    "tn": 21,
+    "count_mae": 0.35
+  },
+  "workers_count_mae": 0.4,
+  "outdoor_accuracy": null,
+  "latency_mean_s": 6.26,
+  "latency_p95_s": 10.46,
+  "tokens_mean": 1024,
+  "n_images": 48,
+  "all_labelled": {
+    "helmet": {
+      "tp": 8,
+      "fp": 5,
+      "fn": 9,
+      "precision": 0.615,
+      "recall": 0.471,
+      "f1": 0.533,
+      "tn": 28,
+      "count_mae": 0.52
+    },
+    "vest": {
+      "tp": 18,
+      "fp": 3,
+      "fn": 6,
+      "precision": 0.857,
+      "recall": 0.75,
+      "f1": 0.8,
+      "tn": 23,
+      "count_mae": 0.34
+    },
+    "workers_count_mae": 0.54,
+    "outdoor_accuracy": null,
+    "latency_mean_s": 6.25,
+    "latency_p95_s": 10.46,
+    "tokens_mean": 1021,
+    "n_images": 50
+  },
+  "excluded": [
+    {
+      "photo": "rf100_06.jpg",
+      "reason": "off_domain: school classroom, not a workplace"
+    },
+    {
+      "photo": "rf100_16.jpg",
+      "reason": "off_domain: school classroom, not a workplace"
+    }
+  ]
+}

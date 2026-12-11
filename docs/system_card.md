@@ -2,7 +2,7 @@
 
 ## Purpose and intended use
 SiteGuard helps a site safety (HSE) officer at a mid-size Dubai contractor review construction-site
-photos for missing helmets and hi-vis vests, other visible hazards, and breaches of the UAE midday
+photos for missing helmets and hi-vis vests, other visible hazards, and possible non-compliance with the UAE midday
 break. It drafts incident reports. It **supports** the officer's walk-around audit and checklist; it
 does not replace them.
 
@@ -24,7 +24,7 @@ library), `log_incident`, `draft_report` → officer confirms or rejects → rep
 - **Evaluation data:** 40–50 openly licensed public construction photos with team labels.
 
 ## Performance
-See `eval/results/results.md`: per-photo precision and recall for "missing helmet" and "missing
+Shown in the app on the **AI accuracy** page, and in `eval/results/results.md`. Two measures: (1) a benchmark on hand-labelled public photos; (2) live precision and recall from each company's own reviews, where confirmed = TP, rejected = FP, and an officer-added missed issue = FN. The benchmark reports per-photo precision and recall for "missing helmet" and "missing
 vest", count error, latency, and the time comparison with a manual checklist. Known weak spots:
 small or distant workers, people seen from behind, heavy shade or glare, crowded scenes, and
 helmets of unusual colours.
@@ -36,6 +36,7 @@ helmets of unusual colours.
   confirmation; rejected findings are kept only for evaluation.
 - **Wrong time:** the heat rule depends on the capture time. Mitigation: the officer-entered time
   takes priority over EXIF; unknown time is reported as "unknown", never as compliant.
+- **Midday-break flag is not heat stress:** the heat check only shows that outdoor work appears to happen inside the 12:30–15:00 summer ban window (schedule compliance). It cannot show that any worker has heat stress; that depends on the person, hydration, acclimatisation, shade, humidity and workload, and must be judged on site. The flag, the agent instructions, the report writer and the UI all say this explicitly.
 - **Exempt work:** some work may continue during the midday break. Mitigation: the officer confirms
   whether the activity is exempt (rule UAE-MIDDAY-BREAK-03).
 - **Rule text:** paraphrased, not legal text.

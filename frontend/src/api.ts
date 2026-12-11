@@ -70,7 +70,7 @@ export interface Findings {
 }
 export interface Heat {
   rule_id: string; violation: boolean; status: string; explanation: string
-  captured_at?: string; in_season?: boolean; in_break_hours?: boolean
+  captured_at?: string; in_season?: boolean; in_break_hours?: boolean; scope?: string
 }
 export interface Citation { rule_id: string; file: string; text: string; source?: string; score?: number }
 export interface TraceStep { type: string; tool?: string; args?: unknown; result?: unknown; ms?: number; query?: unknown; results?: unknown }
@@ -86,7 +86,7 @@ export interface Incident {
   id: string; reference: string; audit_id: string; photo_id: string
   site: { id: string; name: string }; category: string; severity: Severity
   description: string; workers_affected: number; rule_id: string; rule_title: string
-  source: 'agent' | 'rule_check'; status: IncidentStatus; decided_at: string | null; created_at: string
+  source: 'agent' | 'rule_check' | 'officer'; status: IncidentStatus; decided_at: string | null; created_at: string
 }
 export interface IncidentEvent { id: string; kind: string; note: string; user: UserBrief | null; created_at: string }
 export interface Action {
@@ -123,7 +123,7 @@ export interface Dashboard {
 }
 
 export const CATEGORY_LABEL: Record<string, string> = {
-  no_helmet: 'No helmet', no_vest: 'No hi-vis vest', heat_rule: 'Midday-break breach',
+  no_helmet: 'No helmet', no_vest: 'No hi-vis vest', heat_rule: 'Midday-break window',
   work_at_height: 'Work at height', excavation: 'Excavation', scaffold: 'Scaffold',
   other_hazard: 'Other hazard',
 }
@@ -132,4 +132,15 @@ export const STATUS_LABEL: Record<string, string> = {
   action_assigned: 'Action assigned', resolved: 'Resolved',
   processing: 'Analysing', review: 'In review', reported: 'Reported',
   queued: 'Queued', done: 'Analysed', failed: 'Failed', open: 'Open', draft: 'Draft', approved: 'Approved',
+}
+
+export interface PR { tp: number; fp: number; fn: number; precision: number | null; recall: number | null; f1: number | null; pending?: number }
+export interface BenchMetrics extends Record<string, unknown> {
+  helmet?: PR & { tn?: number; count_mae?: number }; vest?: PR & { tn?: number; count_mae?: number }
+  workers_count_mae?: number; outdoor_accuracy?: number; latency_mean_s?: number; latency_p95_s?: number
+  time_baseline?: Record<string, { sites: number; minutes_audit: number; minutes_report: number }>
+}
+export interface Accuracy {
+  live: { days: number; overall: PR; by_category: Record<string, PR> }
+  benchmark: { id: string; created_at: string; model: string; dataset: string; n_images: number; metrics: BenchMetrics }[]
 }

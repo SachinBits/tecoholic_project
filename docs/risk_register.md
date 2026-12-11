@@ -18,3 +18,5 @@ Scoring: likelihood (L) and impact (I) from 1 to 3; score = L × I.
 | 12 | One company sees another company's data | 1 | 3 | 3 | org_id on every row; single owned() lookup returning 404; per-company vector stores; isolation tests | M2 |
 | 13 | Account takeover (weak or stolen password) | 2 | 3 | 6 | argon2 hashes, 10+ character password rule, login rate limit, sessions revoked on password change, admin-issued reset links that expire | M2 |
 | 14 | Lost data when the lab is wiped | 3 | 2 | 6 | infra/backup.sh before every lab ends; restore.sh re-indexes policies into the new Foundry project | M3 |
+| 15 | A midday-break flag is read as proof that a worker has heat stress | 2 | 2 | 4 | The flag is labelled a schedule-compliance check in the UI, rule text, agent and report-writer instructions; heat illness is judged on site (UAE-HEAT-02) | M1 |
+| 16 | Overstated AI accuracy | 2 | 2 | 4 | Precision and recall measured on a labelled set and live from officer decisions, both shown in the app; recall labelled as an upper bound | M3 |

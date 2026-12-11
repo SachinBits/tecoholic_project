@@ -9,7 +9,22 @@ break. Officers confirm or reject every finding, assign corrective actions, and 
 that a second Foundry agent drafts.
 
 - **Run it / deploy it:** [docs/foundry_guide.md](docs/foundry_guide.md) (step by step) · [SETUP.md](SETUP.md) (developer details)
+- **Why SiteGuard vs Intenseye:** [docs/competitive_analysis.md](docs/competitive_analysis.md)
 - **Design:** [docs/architecture.md](docs/architecture.md) · [docs/system_card.md](docs/system_card.md) · [docs/risk_register.md](docs/risk_register.md)
+
+## Measured accuracy (gpt-5.2 on Microsoft Foundry)
+Benchmark: 48 held-out workplace photos from Roboflow 100 "construction-safety" (CC BY 4.0), per photo
+"at least one worker without …". Details: [eval/results/results.md](eval/results/results.md).
+
+| Check | Precision | Recall | F1 |
+|---|---|---|---|
+| Missing vest | 86% | 75% | 0.80 |
+| Missing helmet | 62% | 53% | 0.57 |
+
+Live review of 22 further photos through the full app: missing vest 80% precision / 80% recall; 4 helmet
+false alarms (white or unusual helmets read as bare heads, the known weak spot).
+
+Presentation: [docs/SiteGuard_TeamNexus.pptx](docs/SiteGuard_TeamNexus.pptx)
 
 ## Features
 | | |
@@ -21,6 +36,7 @@ that a second Foundry agent drafts.
 | Follow-up | Corrective actions with assignee, due date, overdue tracking and evidence photos |
 | Reports | Editable AI draft → officer approval → PDF with incidents, rules and blurred photos |
 | Policies | Upload company HSE documents (PDF/DOCX/MD/TXT) into the company's private Foundry vector store |
+| Measured accuracy | AI accuracy page: benchmark precision/recall on labelled photos, plus live precision/recall from officer confirm/reject decisions and "missed issue" entries |
 | Admin | Dashboard, monthly photo quota, activity log, company settings |
 | Ops | One-command Azure deploy, Key Vault + managed identity (no keys in code), Foundry tracing, backup and restore between labs |
 

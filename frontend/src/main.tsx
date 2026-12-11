@@ -11,6 +11,7 @@ import { AuditDetail, Audits } from './pages/Audits'
 import Dashboard from './pages/Dashboard'
 import { IncidentDetail, Incidents } from './pages/Incidents'
 import { Actions } from './pages/Actions'
+import Accuracy from './pages/Accuracy'
 import Landing from './pages/Landing'
 import { ReportDetail, Reports } from './pages/Reports'
 import Rules from './pages/Rules'
@@ -47,6 +48,7 @@ createRoot(document.getElementById('root')!).render(
               <Route path="sites" element={<Sites />} />
               <Route path="sites/:id" element={<SiteDetail />} />
               <Route path="rules" element={<Rules />} />
+              <Route path="accuracy" element={<Accuracy />} />
               <Route path="team" element={<Team />} />
               <Route path="settings" element={<Settings />} />
               <Route path="account" element={<Account />} />

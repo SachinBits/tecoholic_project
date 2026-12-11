@@ -51,7 +51,7 @@ export default function Dashboard() {
         <Stat label="Needs your review" value={d.pending_review} icon={<ClipboardCheck className="h-5 w-5" />} tone="bg-amber-50 text-amber-600" to="/app/incidents?status=pending" />
         <Stat label="Open incidents" value={<span>{openTotal} <span className="text-base font-normal text-red-600">({d.open_by_severity.high} high)</span></span>} icon={<ShieldAlert className="h-5 w-5" />} tone="bg-red-50 text-red-600" to="/app/incidents?status=open" />
         <Stat label="Overdue actions" value={<span>{d.overdue_actions} <span className="text-base font-normal text-slate-500">of {d.open_actions} open</span></span>} icon={<Clock className="h-5 w-5" />} tone="bg-violet-50 text-violet-600" to="/app/actions" />
-        <Stat label="AI precision (confirmed / decided)" value={d.ai_precision == null ? '—' : `${Math.round(d.ai_precision * 100)}%`} icon={<Target className="h-5 w-5" />} tone="bg-emerald-50 text-emerald-600" />
+        <Stat label="AI precision (officer-confirmed)" value={d.ai_precision == null ? '—' : `${Math.round(d.ai_precision * 100)}%`} icon={<Target className="h-5 w-5" />} tone="bg-emerald-50 text-emerald-600" to="/app/accuracy" />
       </div>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-3">
