@@ -24,7 +24,7 @@ Benchmark: 48 held-out workplace photos from Roboflow 100 "construction-safety" 
 Live review of 22 further photos through the full app: missing vest 80% precision / 80% recall; 4 helmet
 false alarms (white or unusual helmets read as bare heads, the known weak spot).
 
-Presentation: [docs/SiteGuard_TeamNexus.pptx](docs/SiteGuard_TeamNexus.pptx)
+Presentation: [docs/SiteGuard_TeamNexus.pptx](docs/SiteGuard_TeamNexus.pptx), with the speaker script in [docs/presentation_script.md](docs/presentation_script.md) (also in the slides' speaker notes)
 
 ## Features
 | | |
